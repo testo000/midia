@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.midia.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.midia.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.1'
+    }
+
+    // Fixed key so that new versions install over the old one without losing data.
+    signingConfigs {
+        debug {
+            storeFile file('personal.keystore')
+            storePassword 'android'
+            keyAlias 'personal'
+            keyPassword 'android'
+        }
+    }
+}
